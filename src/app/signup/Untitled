@@ -1,0 +1,21 @@
+The OTP verification UI needs a professional refactor to match the FlyPick aesthetic and fix the layout issues:
+
+Responsive OTP Grid: > - Instead of a fixed 68x68px, use aspect-square w-full inside a grid grid-cols-6 gap-2 container.
+
+This ensures all 6 boxes stay within the 420px mobile frame while maintaining the 14.4px rounded corners.
+
+Use the brand navy (#001C2E) for the numbers and a teal border (border-teal-500) only when a box is focused.
+
+Smooth Transition: > - Install framer-motion if not present.
+
+Wrap the verification container in an <AnimatePresence>.
+
+When verifyOtp succeeds, trigger a 'fade-out' and 'scale-up' animation before calling router.push('/') to make the transition to the Home screen feel like a native app opening.
+
+Success State UI: > - Briefly show a teal checkmark icon and change the button text to 'Verified!' with a pulse animation before the redirect.
+
+Standardize Home Page (image_e98ef8.png):
+
+Ensure the Home screen is also wrapped in a motion div so it 'fades in' smoothly.
+
+Match the Home screen service icons exactly to the 14.4px radius and navy gradient seen in the specs."
